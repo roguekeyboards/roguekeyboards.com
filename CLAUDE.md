@@ -24,4 +24,8 @@ lint or test setup.
   [brand](https://github.com/roguekeyboards/brand) and
   [mykeebs-brand](https://github.com/roguekeyboards/mykeebs-brand) repos, not here. Run
   `eval "$(mise env)"` before `npm install` if `GITHUB_PACKAGES_TOKEN` isn't in your shell.
+- `brandIconsPlugin` (`src/lib/brand-icons.ts`) serves the brand's favicons at the site root, linked
+  from `src/app.html`: the 404 fallback page has no `<svelte:head>` content, Vite would inline small
+  icons as `data:` URLs, and Safari requests `/favicon.ico`, so they must be real files in the static
+  HTML.
 - `static/_headers` sets the security headers, and `X-Robots-Tag: noindex` on beta only.
