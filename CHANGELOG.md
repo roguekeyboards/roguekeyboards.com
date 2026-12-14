@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.2](https://github.com/roguekeyboards/roguekeyboards.com/compare/v1.1.1...v1.1.2) (2026-12-14)
+
+
+### Bug Fixes
+
+* serve favicons from the static HTML so Safari shows them ([#88](https://github.com/roguekeyboards/roguekeyboards.com/issues/88)) ([37bac8c](https://github.com/roguekeyboards/roguekeyboards.com/commit/37bac8c61965a92eec7a1ad0efafdfd6b126207e))
+
 ## [1.1.1](https://github.com/roguekeyboards/roguekeyboards.com/compare/v1.1.0...v1.1.1) (2026-12-07)
 
 
