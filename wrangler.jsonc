@@ -12,12 +12,24 @@
 	"workers_dev": false,
 	"preview_urls": false,
 	"routes": [{ "pattern": "beta.roguekeyboards.com", "custom_domain": true }],
+	// The "Builds test" board on Trello.
+	"vars": {
+		"TRELLO_LIST_ID": "6b2edbffa7d8a8d715f28bd8",
+		"TRELLO_DO_NOT_STREAM_LABEL_ID": "6b2edbffa7d8a8d715f28c08",
+		"TRELLO_HAS_BATTERY_LABEL_ID": "6b2edbffa7d8a8d715f28c06"
+	},
 	"env": {
 		"production": {
 			"name": "roguekeyboards-com-prod",
 			"workers_dev": false,
 			"preview_urls": false,
-			"routes": [{ "pattern": "roguekeyboards.com", "custom_domain": true }]
+			"routes": [{ "pattern": "roguekeyboards.com", "custom_domain": true }],
+			// The "Builds" board on Trello.
+			"vars": {
+				"TRELLO_LIST_ID": "6b2edbaa68f43d8f0e984536",
+				"TRELLO_DO_NOT_STREAM_LABEL_ID": "6b2edbaa68f43d8f0e98452d",
+				"TRELLO_HAS_BATTERY_LABEL_ID": "6b2edbaa68f43d8f0e98452b"
+			}
 		}
 	}
 }

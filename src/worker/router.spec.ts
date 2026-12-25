@@ -66,7 +66,11 @@ describe('route', () => {
 
 describe('worker', () => {
 	it('returns 404 for unknown API paths', async () => {
-		const response = await worker.fetch(new Request('https://example.com/api/nope'), {});
+		const response = await worker.fetch(new Request('https://example.com/api/nope'), {
+			TRELLO_LIST_ID: '',
+			TRELLO_DO_NOT_STREAM_LABEL_ID: '',
+			TRELLO_HAS_BATTERY_LABEL_ID: ''
+		});
 
 		expect(response.status).toBe(404);
 	});
