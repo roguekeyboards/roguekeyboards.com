@@ -8,8 +8,14 @@ lint or test setup.
 
 - `main` is protected by a ruleset: no direct pushes, signed commits, squash-only PRs with
   Conventional Commits titles. Branches are `<type>/<topic>`.
-- A fully static site: `prerender = true` in the root `+layout.ts`, `adapter-static` with
+- Every page is static: `prerender = true` in the root `+layout.ts`, `adapter-static` with
   `fallback: '404.html'`.
+- `/api/*` is served by a small Worker in `src/worker/`, separate from SvelteKit. `vite dev` doesn't
+  run it: use `npm run build`, then `npx wrangler dev`. `static/_headers` doesn't apply to its
+  responses, so build them with `json()` from `router.ts`, which sets the headers. Never log form
+  contents, secrets, or URLs that contain a key or token.
+- `vars` and bindings in `wrangler.jsonc` aren't inherited by `env.production`: set them in both
+  places. Local secrets go in `.dev.vars` (gitignored; this repo is public).
 - The CSP is in `vite.config.ts` (SvelteKit's `csp` option, `mode: 'hash'`). The site loads nothing
   from other origins; adding an external host means adding it to the CSP.
 - **Deploys** are graduated, and both deploy the same build to Cloudflare Workers (`wrangler.jsonc`).
@@ -28,4 +34,4 @@ lint or test setup.
   from `src/app.html`: the 404 fallback page has no `<svelte:head>` content, Vite would inline small
   icons as `data:` URLs, and Safari requests `/favicon.ico`, so they must be real files in the static
   HTML.
-- `static/_headers` sets the security headers, and `X-Robots-Tag: noindex` on beta only.
+- `static/_headers` sets the pages' security headers, and `X-Robots-Tag: noindex` on beta only.

@@ -1,8 +1,8 @@
 # roguekeyboards.com
 
-The website for Rogue Keyboards LLC, which runs [mykeebs](https://mykeebs.com). A static
+The website for Rogue Keyboards LLC, which runs [mykeebs](https://mykeebs.com). A
 [SvelteKit](https://svelte.dev/docs/kit) site, prerendered with `adapter-static` and styled with
-Tailwind v4.
+Tailwind v4, plus a small Cloudflare Worker in `src/worker/` for `/api/*`.
 
 ## Development
 
@@ -17,6 +17,12 @@ npm run check     # svelte-kit sync + svelte-check (typecheck)
 npm run lint      # prettier --check . && eslint .
 npm run format    # prettier --write .
 npm run test      # vitest run (client and server projects)
+```
+
+`npm run dev` doesn't run the Worker. To use the API routes locally, serve the built site with it:
+
+```sh
+npm run build && npx wrangler dev
 ```
 
 The client tests run in Chromium through Playwright; run `npx playwright install chromium` once.

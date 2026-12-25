@@ -3,9 +3,11 @@
 	"name": "roguekeyboards-com-dev",
 	"account_id": "9b74b720ce36ddde284a16e292014b49",
 	"compatibility_date": "2026-10-28",
+	"main": "src/worker/index.ts",
 	"assets": {
 		"directory": "./build",
-		"not_found_handling": "404-page"
+		"not_found_handling": "404-page",
+		"run_worker_first": ["/api/*"]
 	},
 	"workers_dev": false,
 	"preview_urls": false,
