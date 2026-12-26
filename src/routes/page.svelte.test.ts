@@ -18,6 +18,13 @@ describe('home page', () => {
 			.toHaveAttribute('href', 'https://mykeebs.com');
 	});
 
+	it('links to the services page', async () => {
+		await render(Page);
+		await expect
+			.element(page.getByRole('link', { name: /Keyboard services/ }))
+			.toHaveAttribute('href', '/services');
+	});
+
 	it('links to the Twitch channel', async () => {
 		await render(Page);
 		await expect
