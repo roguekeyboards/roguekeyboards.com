@@ -7,6 +7,7 @@
 	color-scheme: dark;
 	--surface: color-mix(in srgb, var(--text) 5%, var(--bg));
 	--border: color-mix(in srgb, var(--text) 14%, var(--bg));
+	--field-error: #ff9b8f;
 }
 
 html,
@@ -234,6 +235,101 @@ ol.list {
 	font-size: 0.875rem;
 	font-weight: 400;
 	color: var(--text-muted);
+}
+
+.request-form {
+	display: flex;
+	flex-direction: column;
+	gap: 1.75rem;
+}
+
+.field {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 0.5rem;
+	min-width: 0;
+}
+
+.field-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1.75rem 1rem;
+}
+
+.field-row .field {
+	flex-basis: 12rem;
+}
+
+.field > label,
+.field legend {
+	font-weight: 500;
+}
+
+.field legend {
+	margin-bottom: 0.5rem;
+}
+
+.field .optional {
+	font-size: 0.875rem;
+	font-weight: 400;
+	color: var(--text-muted);
+}
+
+.field .hint {
+	font-size: 0.875rem;
+}
+
+.field :is(input[type='text'], input[type='email'], select, textarea) {
+	width: 100%;
+	padding: 0.625rem 0.75rem;
+	border: 1px solid color-mix(in srgb, var(--text) 45%, var(--bg));
+	border-radius: 0.5rem;
+	background: var(--surface);
+	color: var(--text);
+}
+
+.field[data-invalid] :is(input[type='text'], input[type='email'], select, textarea) {
+	border-color: var(--field-error);
+}
+
+.choice {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	padding-block: 0.25rem;
+	color: var(--text-muted);
+}
+
+.choice input {
+	flex: none;
+	width: 1.125rem;
+	height: 1.125rem;
+	accent-color: var(--accent);
+}
+
+.section .field-error {
+	color: var(--field-error);
+}
+
+.request-notes {
+	padding-left: 1rem;
+	border-left: 2px solid var(--accent);
+}
+
+.button {
+	align-self: flex-start;
+	padding: 0.75rem 1.5rem;
+	border-radius: 0.5rem;
+	background: var(--accent);
+	color: var(--logo-navy);
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.button[aria-disabled='true'] {
+	opacity: 0.6;
+	cursor: progress;
 }
 
 /* Long text pages: the privacy policy and client agreement. */

@@ -14,7 +14,7 @@ import {
 	type BuildRequest,
 	type FieldErrors,
 	type Service
-} from '../lib/services.ts';
+} from './services.ts';
 
 export type Validated = { ok: true; request: BuildRequest } | { ok: false; fields: FieldErrors };
 

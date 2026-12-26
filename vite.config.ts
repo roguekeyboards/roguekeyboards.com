@@ -25,7 +25,9 @@ export default defineConfig({
 					'connect-src': ['self'],
 					'img-src': ['self', 'data:'],
 					'font-src': ['self'],
-					'script-src': ['self'],
+					// Turnstile, the spam check on the request form.
+					'script-src': ['self', 'https://challenges.cloudflare.com'],
+					'frame-src': ['self', 'https://challenges.cloudflare.com'],
 					'style-src': ['self', 'unsafe-inline'],
 					'object-src': ['none'],
 					'base-uri': ['self'],
