@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.2.0](https://github.com/roguekeyboards/roguekeyboards.com/compare/v1.1.3...v1.2.0) (2026-12-26)
+
+
+### Features
+
+* add a services card to the homepage ([#149](https://github.com/roguekeyboards/roguekeyboards.com/issues/149)) ([6bf9d37](https://github.com/roguekeyboards/roguekeyboards.com/commit/6bf9d37fa8cb94313e6a340e21572f40ad6623e5))
+* add a Worker for the API routes ([#144](https://github.com/roguekeyboards/roguekeyboards.com/issues/144)) ([134b38e](https://github.com/roguekeyboards/roguekeyboards.com/commit/134b38ef9ca7a483657baec3e18fc89a64fef26f))
+* add Discord alerts and a button to open and close requests ([#150](https://github.com/roguekeyboards/roguekeyboards.com/issues/150)) ([64f5da7](https://github.com/roguekeyboards/roguekeyboards.com/commit/64f5da726f1eaac67b3638ae88562589d791afbc))
+* add the build request form ([#148](https://github.com/roguekeyboards/roguekeyboards.com/issues/148)) ([8ebdaa4](https://github.com/roguekeyboards/roguekeyboards.com/commit/8ebdaa4be5d3e84407c1fd556def3e25cdbc00c5))
+* add the services, privacy and agreement pages ([#147](https://github.com/roguekeyboards/roguekeyboards.com/issues/147)) ([2283bd3](https://github.com/roguekeyboards/roguekeyboards.com/commit/2283bd3d12c52bdb0237389e99fded5c7e7e470f))
+* create a Trello card from each build request ([#146](https://github.com/roguekeyboards/roguekeyboards.com/issues/146)) ([c1ae44e](https://github.com/roguekeyboards/roguekeyboards.com/commit/c1ae44e4698a6048421ea574fc51b9dadfa1cb15))
+
 ## [1.1.3](https://github.com/roguekeyboards/roguekeyboards.com/compare/v1.1.2...v1.1.3) (2026-12-20)
 
 
