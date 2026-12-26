@@ -24,7 +24,7 @@
 
 	type Field = keyof BuildRequest;
 	type TextField = Exclude<Field, 'services'>;
-	type Problem = 'fields' | 'spam' | 'failed' | 'unknown';
+	type Problem = 'fields' | 'spam' | 'failed' | 'unknown' | 'closed';
 
 	const SUPPORT_EMAIL = 'support@roguekeyboards.com';
 
@@ -54,6 +54,7 @@
 	const asks = $derived(questionsFor(services));
 
 	let ready = $state(false);
+	let open = $state(true);
 	let sending = $state(false);
 	let errors: FieldErrors = $state({});
 	let problem: Problem | undefined = $state();
@@ -68,7 +69,13 @@
 	let spamCheckBroken = $state(false);
 
 	// The form needs JavaScript to send, so it isn't in the prerendered page.
-	onMount(() => {
+	onMount(async () => {
+		try {
+			const response = await fetch('/api/status', { signal: AbortSignal.timeout(3000) });
+			open = (await response.json()).open !== false;
+		} catch {
+			// Show the form. The server checks again when it's sent.
+		}
 		ready = true;
 	});
 
@@ -179,6 +186,7 @@
 		widget?.reset();
 		if (result.error === 'invalid_fields') return showFieldErrors(result.fields ?? {});
 		if (result.error === 'turnstile_failed') return showProblem('spam');
+		if (result.error === 'closed') return showProblem('closed');
 		return showProblem(result.error === 'card_unknown' ? 'unknown' : 'failed');
 	}
 </script>
@@ -281,6 +289,8 @@
 				send anything until we've confirmed your job.
 			</p>
 		</div>
+	{:else if ready && !open}
+		<p>We're not taking new requests right now. Please check back later.</p>
 	{:else if ready}
 		<form class="request-form" bind:this={form} onsubmit={submit} novalidate>
 			{@render input('name', 'Name', { required: true, autocomplete: 'name' })}
@@ -384,6 +394,11 @@
 					<p class="field-error">
 						Please finish the spam check above, then send it again. If it keeps failing, email
 						{@render support()}.
+					</p>
+				{:else if problem === 'closed'}
+					<p class="field-error">
+						Sorry, we stopped taking requests while you were filling this in, so it wasn't sent.
+						Please check back later.
 					</p>
 				{:else if problem === 'failed'}
 					<p class="field-error">

@@ -7,9 +7,12 @@ const env: Env = {
 	TRELLO_LIST_ID: 'list',
 	TRELLO_DO_NOT_STREAM_LABEL_ID: 'no-stream',
 	TRELLO_HAS_BATTERY_LABEL_ID: 'battery',
+	DISCORD_PUBLIC_KEY: '',
+	REQUESTS_KV: { get: async () => null, put: async () => {} },
 	TURNSTILE_SECRET: 'turnstile-secret',
 	TRELLO_KEY: 'trello-key',
-	TRELLO_TOKEN: 'trello-token'
+	TRELLO_TOKEN: 'trello-token',
+	DISCORD_WEBHOOK_URL: 'https://discord.com/api/webhooks/1/hook-token'
 };
 
 const good = {
@@ -35,6 +38,7 @@ const fails = () => Promise.reject(new Error('https://example.com/?token=trello-
 let turnstile: () => Promise<Response>;
 let create: () => Promise<Response>;
 let rename: () => Promise<Response>;
+let alert: () => Promise<Response>;
 let calls: { method: string; url: string; body: Record<string, unknown>; headers: Headers }[];
 let logged: ReturnType<typeof vi.spyOn>;
 
@@ -42,6 +46,7 @@ beforeEach(() => {
 	turnstile = reply({ success: true });
 	create = reply({ id: 'card-id', idShort: 12, shortUrl: 'https://trello.com/c/abc' });
 	rename = reply({});
+	alert = () => Promise.resolve(new Response(null, { status: 204 }));
 	calls = [];
 	logged = vi.spyOn(console, 'error').mockImplementation(() => {});
 	vi.stubGlobal('fetch', (url: string, init: RequestInit) => {
@@ -53,6 +58,7 @@ beforeEach(() => {
 			headers: new Headers(init.headers)
 		});
 		if (url.startsWith('https://challenges.cloudflare.com/')) return turnstile();
+		if (url.startsWith('https://discord.com/')) return alert();
 		return method === 'POST' ? create() : rename();
 	});
 });
@@ -83,7 +89,8 @@ describe('a good request', () => {
 		expect(calls.map(({ method, url }) => `${method} ${url}`)).toEqual([
 			'POST https://challenges.cloudflare.com/turnstile/v0/siteverify',
 			'POST https://api.trello.com/1/cards',
-			'PUT https://api.trello.com/1/cards/card-id'
+			'PUT https://api.trello.com/1/cards/card-id',
+			'POST https://discord.com/api/webhooks/1/hook-token'
 		]);
 		expect(calls[0].body).toEqual({
 			secret: 'turnstile-secret',
@@ -328,5 +335,57 @@ describe('when something fails', () => {
 		expect(response.status).toBe(201);
 		expect(await response.json()).toEqual({ jobNumber: 'RK-012' });
 		expect(JSON.stringify(logged.mock.calls)).not.toMatch(/trello-token|Sam|sam@/);
+	});
+});
+
+describe('the Discord alert', () => {
+	it('has the job number and link, and no client details', async () => {
+		await post({ ...good, discord: 'sam.example', notes: 'Private note' });
+
+		expect(calls.at(-1)?.body).toEqual({
+			content: 'New build request RK-012\nhttps://trello.com/c/abc',
+			allowed_mentions: { parse: [] }
+		});
+	});
+
+	it.each([
+		['unreachable', () => Promise.reject(new Error('hook-token')), {}],
+		['returning an error', reply({}, 500), {}],
+		['not set up', reply({}), { DISCORD_WEBHOOK_URL: undefined }]
+	])('does not stop the request when Discord is %s', async (_case, discord, overrides) => {
+		alert = discord;
+		const response = await post(good, overrides);
+
+		expect(response.status).toBe(201);
+		expect(await response.json()).toEqual({ jobNumber: 'RK-012' });
+		expect(logged).toHaveBeenCalledOnce();
+		expect(JSON.stringify(logged.mock.calls)).not.toContain('hook-token');
+	});
+
+	it('is not sent without a card', async () => {
+		create = reply({}, 500);
+		await post(good);
+
+		expect(calls.map(({ url }) => url)).not.toContain(env.DISCORD_WEBHOOK_URL);
+	});
+});
+
+describe('when requests are closed', () => {
+	it('says so and creates nothing', async () => {
+		const response = await post(good, {
+			REQUESTS_KV: { get: async () => 'closed', put: async () => {} }
+		});
+
+		expect(response.status).toBe(409);
+		expect(await response.json()).toEqual({ error: 'closed' });
+		expect(calls).toEqual([]);
+	});
+
+	it('takes the request if KV is down', async () => {
+		const response = await post(good, {
+			REQUESTS_KV: { get: () => Promise.reject(new Error()), put: async () => {} }
+		});
+
+		expect(response.status).toBe(201);
 	});
 });

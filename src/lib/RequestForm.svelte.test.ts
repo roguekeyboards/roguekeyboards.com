@@ -6,6 +6,8 @@ import RequestForm from './RequestForm.svelte';
 const reset = vi.fn();
 let send: ReturnType<typeof vi.fn<(url: string, init: RequestInit) => Promise<Response>>>;
 
+let status: () => Promise<Response>;
+
 const reply = (body: unknown, status: number) => () =>
 	Promise.resolve(new Response(JSON.stringify(body), { status }));
 
@@ -20,7 +22,10 @@ beforeEach(() => {
 		remove: () => {}
 	};
 	send = vi.fn(reply({ jobNumber: 'RK-012' }, 201));
-	vi.stubGlobal('fetch', send);
+	status = reply({ open: true }, 200);
+	vi.stubGlobal('fetch', (url: string, init: RequestInit) =>
+		url === '/api/status' ? status() : send(url, init)
+	);
 });
 
 afterEach(() => {
@@ -61,6 +66,7 @@ describe('request form', () => {
 			);
 		const faults = box(/^Known faults/);
 
+		await expect.element(page.getByRole('button', { name: 'Send request' })).toBeVisible();
 		expect(shown()).toEqual([]);
 		await need('Desoldering');
 		await expect.poll(shown).toEqual(['Size']);
@@ -81,6 +87,7 @@ describe('request form', () => {
 		const question = 'Can we build your keyboard live on Twitch?';
 		const name = box(/^Name to use on stream/);
 
+		await expect.element(page.getByRole('group', { name: question })).toBeVisible();
 		const choices = page.getByRole('group', { name: question }).getByRole('radio').elements();
 		expect(choices).toHaveLength(3);
 		expect(choices.some((choice) => (choice as HTMLInputElement).checked)).toBe(false);
@@ -158,7 +165,8 @@ describe('request form', () => {
 		['card_failed', 502, /didn't go through.*support@roguekeyboards\.com/],
 		['unavailable', 503, /didn't go through.*support@roguekeyboards\.com/],
 		['card_unknown', 502, /Please don't send it again.*support@roguekeyboards\.com/],
-		['turnstile_failed', 403, /finish the spam check/]
+		['turnstile_failed', 403, /finish the spam check/],
+		['closed', 409, /stopped taking requests while you were filling this in/]
 	])('keeps the answers after %s', async (error, status, message) => {
 		send.mockImplementation(reply({ error }, status));
 		await render(RequestForm);
@@ -244,6 +252,24 @@ describe('request form', () => {
 
 		await expect.element(page.getByRole('button', { name: 'Sending…' })).toBeVisible();
 		expect(send).toHaveBeenCalledOnce();
+	});
+
+	it('hides the form while requests are closed', async () => {
+		status = reply({ open: false }, 200);
+		await render(RequestForm);
+
+		await expect.element(page.getByText(/not taking new requests right now/)).toBeVisible();
+		expect(page.getByRole('button').elements()).toHaveLength(0);
+	});
+
+	it.each([
+		['fails', () => Promise.reject(new TypeError())],
+		['is unreadable', () => Promise.resolve(new Response('<html>'))]
+	])('shows the form when the status check %s', async (_case, check) => {
+		status = check;
+		await render(RequestForm);
+
+		await expect.element(page.getByRole('button', { name: 'Send request' })).toBeVisible();
 	});
 
 	it('shows errors the server finds', async () => {
