@@ -13,6 +13,10 @@
 		This is an agreement between you and Rogue Keyboards LLC ("we", "us"). You accept it by replying
 		"I agree" to your quote email. Please don't send anything until we've confirmed your job.
 	</p>
+	<p>
+		By accepting, you confirm that you're at least 18, or older if your state sets a higher age for
+		contracts.
+	</p>
 
 	<h2>1. The job</h2>
 	<p>
@@ -152,6 +156,12 @@
 	<p>
 		If your bill is unpaid or we can't reach you 30 days after we tell you the work is finished, we
 		may charge $5 a week for storage. We'll keep trying the contact details you gave us.
+	</p>
+	<p>
+		If 180 days pass after we tell you the work is finished, and you still haven't paid or we can't
+		reach you, we'll treat your keyboard as abandoned. Before we keep, sell or dispose of it, we'll
+		send a notice to your last known address by certified mail. You'll have 30 days from then to pay
+		what you owe and have it sent back.
 	</p>
 
 	<h2>8. Streaming and photos</h2>

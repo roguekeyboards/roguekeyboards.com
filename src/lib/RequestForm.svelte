@@ -359,7 +359,7 @@
 				'Can we build your keyboard live on Twitch?',
 				STREAMING,
 				'We never show your name, address or shipping label.' +
-					(launch ? ' Our launch price is only for builds we can stream.' : '')
+					(launch ? ' Our launch price is only for work we can stream.' : '')
 			)}
 			{#if answers.streaming && answers.streaming !== 'no'}
 				{@render input('streamName', 'Name to use on stream', { autocomplete: 'off' })}

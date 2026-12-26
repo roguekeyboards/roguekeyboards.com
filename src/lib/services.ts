@@ -6,9 +6,8 @@ export const LAUNCH_DISCOUNT = true;
 /** In dollars. `launch` is the price while `LAUNCH_DISCOUNT` is on, where there is one. */
 export const PRICES = {
 	build: { small: { regular: 50, launch: 40 }, large: { regular: 60, launch: 50 } },
-	desolder: { small: { regular: 35, launch: 30 }, large: { regular: 45 } },
-	lube: { regular: 1, launch: 0.75 },
-	lubeAndFilm: { regular: 1.35 },
+	desolder: { small: { regular: 35, launch: 30 }, large: { regular: 45, launch: 40 } },
+	lube: { regular: 1 },
 	switchMinimum: { regular: 35 },
 	millmax: { regular: 0.25 },
 	diagnosis: { regular: 25 }

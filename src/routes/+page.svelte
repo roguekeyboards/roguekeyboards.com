@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import markOnDark from '@roguekeyboards/brand/mark-on-dark.svg';
 	import wordmarkOnDark from '@roguekeyboards/brand/wordmark-on-dark.svg';
 	import mykeebsOnDark from '@roguekeyboards/mykeebs-brand/logo-horizontal-on-dark.svg';
 	import glitchWhite from '#lib/assets/twitch/glitch_flat_white.svg';
@@ -35,8 +36,8 @@
 	</p>
 </section>
 
-<section class="section" aria-labelledby="make-title">
-	<h2 id="make-title">What we make</h2>
+<section class="section" aria-labelledby="do-title">
+	<h2 id="do-title">What we do</h2>
 	<a href="https://mykeebs.com" class="card">
 		<img src={mykeebsOnDark} alt="" width="297" height="76" class="card-logo" />
 		<span class="sr-only">mykeebs:</span>
@@ -47,7 +48,10 @@
 		<span class="card-cta" aria-hidden="true">Track your keebs →</span>
 	</a>
 	<a href={resolve('/(pages)/services')} class="card">
-		<span class="card-title">Keyboard services</span>
+		<span class="card-head">
+			<img src={markOnDark} alt="" width="36" height="36" class="card-mark card-mark-wide" />
+			<span class="card-title">Keyboard services</span>
+		</span>
 		<span class="card-text">
 			Builds, switch lubing, desoldering and repairs, by mail within the US.
 		</span>

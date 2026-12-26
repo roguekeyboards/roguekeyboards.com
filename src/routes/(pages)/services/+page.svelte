@@ -39,7 +39,7 @@
 <section class="section" aria-labelledby="how-title">
 	<h2 id="how-title">How it works</h2>
 	<ol class="list">
-		<li><a href="#request" class="link">Send a request</a>. We reply within 3 days.</li>
+		<li><strong>Send a request.</strong> We reply within 3 days.</li>
 		<li>
 			<strong>We send a quote.</strong> Reply "I agree" to go ahead. That accepts our
 			<a href={resolve('/(pages)/services/agreement')} class="link">service agreement</a>.
