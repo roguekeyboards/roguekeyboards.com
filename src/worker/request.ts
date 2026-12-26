@@ -1,7 +1,7 @@
 import type { Env } from './env.ts';
 import { json } from './router.ts';
 import { createCard, UnknownOutcome } from './trello.ts';
-import { validate } from './validate.ts';
+import { validate } from '../lib/validate.ts';
 
 const BODY_LIMIT = 20 * 1024;
 const SITEVERIFY = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';

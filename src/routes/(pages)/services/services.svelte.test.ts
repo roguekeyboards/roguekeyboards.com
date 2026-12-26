@@ -1,7 +1,16 @@
 import { page } from 'vitest/browser';
-import { describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import Page from './+page.svelte';
+
+// Keeps the form from loading the real Turnstile script.
+beforeAll(() => {
+	window.turnstile = { render: () => 'widget', reset: () => {}, remove: () => {} };
+});
+
+afterAll(() => {
+	delete window.turnstile;
+});
 
 describe('services page', () => {
 	it('has a title and a heading for each section', async () => {
@@ -11,7 +20,7 @@ describe('services page', () => {
 			.element(page.getByRole('heading', { level: 1 }))
 			.toHaveTextContent('Keyboard services');
 		expect(document.title).toBe('Keyboard services · Rogue Keyboards LLC');
-		for (const name of ['What we do', 'Prices', 'How it works', 'Good to know']) {
+		for (const name of ['What we do', 'Prices', 'How it works', 'Good to know', 'Send a request']) {
 			await expect.element(page.getByRole('heading', { level: 2, name })).toBeVisible();
 		}
 	});

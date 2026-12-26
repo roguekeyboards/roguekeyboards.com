@@ -25,6 +25,13 @@ npm run test      # vitest run (client and server projects)
 npm run build && npx wrangler dev
 ```
 
+The request form needs Cloudflare's Turnstile
+[test keys](https://developers.cloudflare.com/turnstile/troubleshooting/testing/) locally, because the
+real widget only works on the live sites. Never deploy a build made with them. Build with
+`VITE_TURNSTILE_SITEKEY=1x00000000000000000000AA npm run build`, and put
+`TURNSTILE_SECRET=1x0000000000000000000000000000000AA` in `.dev.vars`, along with `TRELLO_KEY` and
+`TRELLO_TOKEN`. Requests go to the test board.
+
 The client tests run in Chromium through Playwright; run `npx playwright install chromium` once.
 
 ## Workflow

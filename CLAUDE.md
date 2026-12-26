@@ -16,8 +16,9 @@ lint or test setup.
   contents, secrets, or URLs that contain a key or token.
 - `vars` and bindings in `wrangler.jsonc` aren't inherited by `env.production`: set them in both
   places. Local secrets go in `.dev.vars` (gitignored; this repo is public).
-- The CSP is in `vite.config.ts` (SvelteKit's `csp` option, `mode: 'hash'`). The site loads nothing
-  from other origins; adding an external host means adding it to the CSP.
+- The CSP is in `vite.config.ts` (SvelteKit's `csp` option, `mode: 'hash'`). The only
+  other origin the site loads from is Cloudflare Turnstile, on `/services`; adding another external
+  host means adding it to the CSP.
 - **Deploys** are graduated, and both deploy the same build to Cloudflare Workers (`wrangler.jsonc`).
   Dev: every merge to `main` deploys `roguekeyboards-com-dev` to https://beta.roguekeyboards.com
   through Cloudflare Workers Builds, configured in the Cloudflare dashboard. Prod: merging
