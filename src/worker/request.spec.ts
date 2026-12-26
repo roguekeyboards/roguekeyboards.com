@@ -366,7 +366,7 @@ describe('the Discord alert', () => {
 		create = reply({}, 500);
 		await post(good);
 
-		expect(calls.some(({ url }) => url.includes('discord.com'))).toBe(false);
+		expect(calls.map(({ url }) => url)).not.toContain(env.DISCORD_WEBHOOK_URL);
 	});
 });
 
