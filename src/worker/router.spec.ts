@@ -69,7 +69,9 @@ describe('worker', () => {
 		const response = await worker.fetch(new Request('https://example.com/api/nope'), {
 			TRELLO_LIST_ID: '',
 			TRELLO_DO_NOT_STREAM_LABEL_ID: '',
-			TRELLO_HAS_BATTERY_LABEL_ID: ''
+			TRELLO_HAS_BATTERY_LABEL_ID: '',
+			DISCORD_PUBLIC_KEY: '',
+			REQUESTS_KV: { get: async () => null, put: async () => {} }
 		});
 
 		expect(response.status).toBe(404);

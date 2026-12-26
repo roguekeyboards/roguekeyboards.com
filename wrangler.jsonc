@@ -12,24 +12,28 @@
 	"workers_dev": false,
 	"preview_urls": false,
 	"routes": [{ "pattern": "beta.roguekeyboards.com", "custom_domain": true }],
-	// The "Builds test" board on Trello.
+	// The "Builds test" board on Trello and the "Rogue Requests Beta" Discord app.
 	"vars": {
 		"TRELLO_LIST_ID": "6b2edbffa7d8a8d715f28bd8",
 		"TRELLO_DO_NOT_STREAM_LABEL_ID": "6b2edbffa7d8a8d715f28c08",
-		"TRELLO_HAS_BATTERY_LABEL_ID": "6b2edbffa7d8a8d715f28c06"
+		"TRELLO_HAS_BATTERY_LABEL_ID": "6b2edbffa7d8a8d715f28c06",
+		"DISCORD_PUBLIC_KEY": "8141771f055d08d051c8045bb6dbb8692761c2aa567e822455109235caae6b94"
 	},
+	"kv_namespaces": [{ "binding": "REQUESTS_KV", "id": "b032dbff47be4bfe8be819f508ef410a" }],
 	"env": {
 		"production": {
 			"name": "roguekeyboards-com-prod",
 			"workers_dev": false,
 			"preview_urls": false,
 			"routes": [{ "pattern": "roguekeyboards.com", "custom_domain": true }],
-			// The "Builds" board on Trello.
+			// The "Builds" board on Trello and the "Rogue Requests" Discord app.
 			"vars": {
 				"TRELLO_LIST_ID": "6b2edbaa68f43d8f0e984536",
 				"TRELLO_DO_NOT_STREAM_LABEL_ID": "6b2edbaa68f43d8f0e98452d",
-				"TRELLO_HAS_BATTERY_LABEL_ID": "6b2edbaa68f43d8f0e98452b"
-			}
+				"TRELLO_HAS_BATTERY_LABEL_ID": "6b2edbaa68f43d8f0e98452b",
+				"DISCORD_PUBLIC_KEY": "00f754ae26a1786d6a01be488f14d558774fbef37431fd80485de6c59eccbb0c"
+			},
+			"kv_namespaces": [{ "binding": "REQUESTS_KV", "id": "83e15d370d3548809ffd906a596b21c7" }]
 		}
 	}
 }

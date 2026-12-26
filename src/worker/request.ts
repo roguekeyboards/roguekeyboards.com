@@ -1,29 +1,13 @@
+import { postAlert } from './alert.ts';
+import { readBody } from './body.ts';
 import type { Env } from './env.ts';
 import { json } from './router.ts';
+import { requestsOpen } from './status.ts';
 import { createCard, UnknownOutcome } from './trello.ts';
 import { validate } from '../lib/validate.ts';
 
 const BODY_LIMIT = 20 * 1024;
 const SITEVERIFY = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
-
-/** The body as text, or undefined once it passes the limit. Content-Length can't be relied on. */
-async function readBody(request: Request): Promise<string | undefined> {
-	const decoder = new TextDecoder();
-	let size = 0;
-	let body = '';
-	const reader = request.body?.getReader();
-	while (reader) {
-		const { done, value } = await reader.read();
-		if (done) break;
-		size += value.byteLength;
-		if (size > BODY_LIMIT) {
-			await reader.cancel();
-			return undefined;
-		}
-		body += decoder.decode(value, { stream: true });
-	}
-	return body + decoder.decode();
-}
 
 function parseObject(body: string): Record<string, unknown> | undefined {
 	try {
@@ -67,10 +51,13 @@ export async function handleRequest(request: Request, env: Env): Promise<Respons
 	if (!/^application\/json\s*(;|$)/i.test(request.headers.get('Content-Type') ?? '')) {
 		return json({ error: 'not_json' }, 415);
 	}
-	const body = await readBody(request);
+	const body = await readBody(request, BODY_LIMIT);
 	if (body === undefined) return json({ error: 'too_large' }, 413);
 	const input = parseObject(body);
 	if (!input) return json({ error: 'not_json' }, 400);
+
+	// They may have closed while the form was being filled in.
+	if (!(await requestsOpen(env))) return json({ error: 'closed' }, 409);
 
 	// Before Turnstile, because checking a token uses it up and they'll need it to try again.
 	const validated = validate(input);
@@ -90,7 +77,7 @@ export async function handleRequest(request: Request, env: Env): Promise<Respons
 	}
 
 	try {
-		const { jobNumber } = await createCard(
+		const card = await createCard(
 			{
 				key: TRELLO_KEY,
 				token: TRELLO_TOKEN,
@@ -100,7 +87,8 @@ export async function handleRequest(request: Request, env: Env): Promise<Respons
 			},
 			validated.request
 		);
-		return json({ jobNumber }, 201);
+		await postAlert(env.DISCORD_WEBHOOK_URL, card);
+		return json({ jobNumber: card.jobNumber }, 201);
 	} catch (error) {
 		if (error instanceof UnknownOutcome) {
 			// Its own error, so the form can say not to send it again.
