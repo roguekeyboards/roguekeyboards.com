@@ -1,4 +1,4 @@
-<!-- Approved wording. It names every service that handles client information, so it has to change when they do. -->
+<!-- Approved wording. It covers every kind of company that handles client information, so it has to change when they do. -->
 <svelte:head>
 	<title>Privacy policy · Rogue Keyboards LLC</title>
 	<meta
@@ -9,7 +9,7 @@
 
 <article class="doc">
 	<h1>Privacy policy</h1>
-	<p class="doc-updated">Last updated: December 25, 2026</p>
+	<p class="doc-updated">Last updated: December 26, 2026</p>
 	<p>
 		This policy covers roguekeyboards.com and our keyboard building services, run by Rogue Keyboards
 		LLC. mykeebs has <a href="https://mykeebs.com/privacy">its own policy</a>. Questions or
@@ -42,23 +42,17 @@
 	</p>
 
 	<h2>Who handles it</h2>
+	<p>We share only what each of these needs to do its part:</p>
 	<ul>
-		<li><strong>Trello:</strong> your request, notes and photos of your job</li>
 		<li><strong>Stripe:</strong> invoices, payments and your shipping address</li>
-		<li><strong>Apple:</strong> our email, and photos we take on our phones</li>
-		<li>
-			<strong>GitHub:</strong> the archive of finished work, without your name or contact details
-		</li>
 		<li><strong>Cloudflare:</strong> the website and request form</li>
 		<li>
-			<strong>The shipping carrier, and Pirate Ship when we buy the label there:</strong> your name,
-			address and what your package is worth, to deliver and insure it. Insurance bought through
-			Pirate Ship is run by UPS Capital, under its
-			<a href="https://www.insureshield.com/us/en/legal/privacy-notice.html">privacy notice</a>
+			<strong>Tools we run the business with,</strong> such as email, file storage and job tracking: your
+			request, messages, notes and photos of your job
 		</li>
 		<li>
-			<strong>Parts suppliers:</strong> your name and address, only if they ship something straight to
-			you
+			<strong>Shipping vendors:</strong> your name, address and what your package is worth, to deliver
+			and insure it
 		</li>
 	</ul>
 	<p>We may also share information if the law requires it.</p>
@@ -99,7 +93,11 @@
 	</p>
 
 	<h2>Age</h2>
-	<p>You need to be at least 18 to book a job.</p>
+	<p>
+		Booking a job means accepting our service agreement, which is a legal contract, so you need to
+		be old enough to enter into one. That's 18 in most of the US. You need to be at least 18 to book
+		a job, or older if your state sets a higher age.
+	</p>
 
 	<h2>Changes</h2>
 	<p>If we change this policy, we'll update the date at the top.</p>

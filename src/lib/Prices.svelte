@@ -19,8 +19,8 @@
 	<section class="section" aria-labelledby="launch-title">
 		<h2 id="launch-title">Launch price</h2>
 		<p>
-			We're just getting started, so the first 10 discounted jobs get a lower price if we can stream
-			the work on Twitch. Prefer to stay off stream? That's fine, the regular price applies.
+			We're just getting started, so the first 10 builds or desoldering jobs we can stream on Twitch
+			get our launch price. If you'd rather stay off stream, the regular price applies.
 		</p>
 	</section>
 {/if}
@@ -53,16 +53,13 @@
 			<strong>Builds</strong> include assembly, testing, and tuning and lubing the stabilizers.
 		</li>
 		<li>
-			<strong>Mill-Max sockets:</strong>
-			{dollars(PRICES.millmax.regular)} per switch on top of the build, plus the pins.
+			<strong>Mill-Max sockets</strong> add {dollars(PRICES.millmax.regular)} per switch to a build, plus
+			the cost of the sockets.
 		</li>
 		<li>
-			<strong>Switch lubing:</strong>
-			{dollars(PRICES.lube.regular)} per switch{launch
-				? ` (launch price ${dollars(PRICES.lube.launch)})`
-				: ''}, or {dollars(PRICES.lubeAndFilm.regular)} with films, plus the films. There's a {dollars(
-				PRICES.switchMinimum.regular
-			)} minimum if you're only sending switches. It's optional: most switches don't need it.
+			<strong>Switch lubing</strong> is {dollars(PRICES.lube.regular)} per switch, plus the cost of films
+			if you want them. There's a {dollars(PRICES.switchMinimum.regular)} minimum if you're only sending
+			switches. It's optional: most switches don't need it.
 		</li>
 		<li>
 			<strong>Repairs:</strong>
