@@ -8,6 +8,16 @@ describe('footer', () => {
 		await render(Footer);
 		await expect
 			.element(page.getByRole('contentinfo'))
-			.toHaveTextContent(`© ${new Date().getFullYear()} Rogue Keyboards LLC`);
+			.toMatchTextContent(`© ${new Date().getFullYear()} Rogue Keyboards LLC`);
+	});
+
+	it('links to the services and privacy pages', async () => {
+		await render(Footer);
+		await expect
+			.element(page.getByRole('link', { name: 'Services' }))
+			.toHaveAttribute('href', '/services');
+		await expect
+			.element(page.getByRole('link', { name: 'Privacy' }))
+			.toHaveAttribute('href', '/privacy');
 	});
 });

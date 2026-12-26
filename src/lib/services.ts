@@ -1,4 +1,28 @@
-// Shared by the request form and the Worker, so the choices and limits can't drift apart.
+// Shared by the services page, the request form and the Worker, so they can't drift apart.
+
+/** Turn off after the first 10 discounted jobs. Launch prices and the streaming condition disappear. */
+export const LAUNCH_DISCOUNT = true;
+
+/** In dollars. `launch` is the price while `LAUNCH_DISCOUNT` is on, where there is one. */
+export const PRICES = {
+	build: { small: { regular: 50, launch: 40 }, large: { regular: 60, launch: 50 } },
+	desolder: { small: { regular: 35, launch: 30 }, large: { regular: 45 } },
+	lube: { regular: 1, launch: 0.75 },
+	lubeAndFilm: { regular: 1.35 },
+	switchMinimum: { regular: 35 },
+	millmax: { regular: 0.25 },
+	diagnosis: { regular: 25 }
+} satisfies Record<string, Price | Record<'small' | 'large', Price>>;
+
+export interface Price {
+	regular: number;
+	launch?: number;
+}
+
+/** Whole dollars without cents, such as "$50", and "$0.75" otherwise. */
+export function dollars(amount: number): string {
+	return `$${Number.isInteger(amount) ? amount : amount.toFixed(2)}`;
+}
 
 export const SERVICES = {
 	build: 'Build',
