@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import wordmarkOnDark from '@roguekeyboards/brand/wordmark-on-dark.svg';
 	import mykeebsOnDark from '@roguekeyboards/mykeebs-brand/logo-horizontal-on-dark.svg';
 	import glitchWhite from '#lib/assets/twitch/glitch_flat_white.svg';
@@ -44,6 +45,13 @@
 			no ads and no tracking.
 		</span>
 		<span class="card-cta" aria-hidden="true">Track your keebs →</span>
+	</a>
+	<a href={resolve('/(pages)/services')} class="card">
+		<span class="card-title">Keyboard services</span>
+		<span class="card-text">
+			Builds, switch lubing, desoldering and repairs, by mail within the US.
+		</span>
+		<span class="card-cta" aria-hidden="true">See services and prices →</span>
 	</a>
 	<a href={TWITCH_URL} class="card">
 		<span class="card-head">
