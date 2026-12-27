@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.1](https://github.com/roguekeyboards/roguekeyboards.com/compare/v1.2.0...v1.2.1) (2026-12-27)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @roguekeyboards/brand to ^0.6.0 ([#156](https://github.com/roguekeyboards/roguekeyboards.com/issues/156)) ([73c6625](https://github.com/roguekeyboards/roguekeyboards.com/commit/73c662572d06c857a76fd3b2629f791bc2e342fe))
+
 ## [1.2.0](https://github.com/roguekeyboards/roguekeyboards.com/compare/v1.1.3...v1.2.0) (2026-12-26)
 
 
