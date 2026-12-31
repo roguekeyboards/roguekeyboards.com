@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.0](https://github.com/roguekeyboards/roguekeyboards.com/compare/v1.2.1...v1.3.0) (2026-12-31)
+
+
+### Features
+
+* show our builds and tidy up the homepage and Services ([#161](https://github.com/roguekeyboards/roguekeyboards.com/issues/161)) ([00eb52b](https://github.com/roguekeyboards/roguekeyboards.com/commit/00eb52bd284849e698d1aef57682f779fe796cc2))
+
 ## [1.2.1](https://github.com/roguekeyboards/roguekeyboards.com/compare/v1.2.0...v1.2.1) (2026-12-27)
 
 
