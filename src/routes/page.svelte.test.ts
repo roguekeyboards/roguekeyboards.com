@@ -14,8 +14,17 @@ describe('home page', () => {
 	it('links to mykeebs', async () => {
 		await render(Page);
 		await expect
-			.element(page.getByRole('link', { name: /mykeebs/ }))
+			.element(page.getByRole('link', { name: /^mykeebs:/ }))
 			.toHaveAttribute('href', 'https://mykeebs.com');
+	});
+
+	it('says who builds the keyboards and links a photo to the rest', async () => {
+		await render(Page);
+		await expect.element(page.getByText(/rogue\.serenity builds the keyboards/)).toBeVisible();
+		await expect.element(page.getByRole('img', { name: /Jahre/ })).toBeVisible();
+		await expect
+			.element(page.getByRole('link', { name: /See our builds on mykeebs/ }))
+			.toHaveAttribute('href', 'https://mykeebs.info/u/rogue.serenity/builds');
 	});
 
 	it('links to the services page', async () => {

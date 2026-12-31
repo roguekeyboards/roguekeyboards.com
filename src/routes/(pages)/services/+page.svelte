@@ -1,28 +1,62 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import derivative from '#lib/assets/builds/derivative-r1.webp';
+	import jahre from '#lib/assets/builds/jahre.webp';
+	import kohaku from '#lib/assets/builds/kohaku-r2.webp';
+	import { BUILDS_URL } from '#lib/links.js';
+	import PageMeta from '#lib/PageMeta.svelte';
 	import Prices from '#lib/Prices.svelte';
 	import RequestForm from '#lib/RequestForm.svelte';
 </script>
 
-<svelte:head>
-	<title>Keyboard services · Rogue Keyboards LLC</title>
-	<meta
-		name="description"
-		content="Keyboard builds, switch lubing, desoldering and repairs, by mail within the US."
-	/>
-	<meta property="og:title" content="Keyboard services · Rogue Keyboards LLC" />
-	<meta
-		property="og:description"
-		content="Keyboard builds, switch lubing, desoldering and repairs, by mail within the US."
-	/>
-	<meta property="og:type" content="website" />
-	<meta property="og:url" content="https://roguekeyboards.com/services" />
-</svelte:head>
+<PageMeta
+	title="Keyboard services · Rogue Keyboards LLC"
+	description="Keyboard builds, switch lubing, desoldering and repairs, by mail within the US."
+	path="/services"
+/>
 
 <div>
 	<h1 class="page-title">Keyboard services</h1>
 	<p class="lede">Send us your keyboard, or the parts for one, and we'll do the fiddly bits.</p>
 </div>
+
+<section class="section" aria-labelledby="builds-title">
+	<h2 id="builds-title">Our builds</h2>
+	<p>rogue.serenity builds the keyboards. Here are a few of our own.</p>
+	<div class="builds">
+		<figure>
+			<img
+				src={jahre}
+				alt="Orange case with dark purple keycaps, on a black and white deskmat"
+				width="1280"
+				height="853"
+				class="build-photo"
+			/>
+			<figcaption>Jahre</figcaption>
+		</figure>
+		<figure>
+			<img
+				src={derivative}
+				alt="Dark red case with dark grey keycaps, on a stone ledge"
+				width="640"
+				height="427"
+				class="build-photo"
+			/>
+			<figcaption>Derivative R1</figcaption>
+		</figure>
+		<figure>
+			<img
+				src={kohaku}
+				alt="Green case with navy keycaps, on a stone ledge"
+				width="640"
+				height="427"
+				class="build-photo"
+			/>
+			<figcaption>Kohaku R2</figcaption>
+		</figure>
+	</div>
+	<p><a href={BUILDS_URL} rel="external" class="link">See the rest on mykeebs</a></p>
+</section>
 
 <section class="section" aria-labelledby="do-title">
 	<h2 id="do-title">What we do</h2>

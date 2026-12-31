@@ -160,6 +160,43 @@ body {
 	text-decoration-color: var(--accent);
 }
 
+.build-photo {
+	display: block;
+	width: 100%;
+	height: auto;
+	border: 1px solid var(--border);
+	border-radius: 0.75rem;
+}
+
+.build-link {
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+	margin-top: 1.5rem;
+}
+
+.build-link:hover .build-photo {
+	border-color: var(--accent);
+}
+
+/* The first build is full width, the rest sit in pairs below it. */
+.builds {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 1rem;
+	margin-block: 1.5rem 1rem;
+}
+
+.builds figure:first-child {
+	grid-column: 1 / -1;
+}
+
+.builds figcaption {
+	margin-top: 0.5rem;
+	font-size: 0.875rem;
+	color: var(--text-muted);
+}
+
 .home-link {
 	display: inline-block;
 }
