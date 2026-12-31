@@ -5,20 +5,20 @@
 	import mykeebsOnDark from '@roguekeyboards/mykeebs-brand/logo-horizontal-on-dark.svg';
 	import glitchWhite from '#lib/assets/twitch/glitch_flat_white.svg';
 	import discordWhite from '#lib/assets/discord/Discord-Symbol-White.svg';
+	import jahre from '#lib/assets/builds/jahre.webp';
+	import PageMeta from '#lib/PageMeta.svelte';
+	import { BUILDS_URL } from '#lib/links.js';
 
 	const CONTACT_EMAIL = 'hello@roguekeyboards.com';
 	const TWITCH_URL = 'https://www.twitch.tv/roguekeyboards';
 	const DISCORD_URL = 'https://discord.gg/3xs65baqhd';
 </script>
 
-<svelte:head>
-	<title>Rogue Keyboards LLC</title>
-	<meta name="description" content="Rogue Keyboards LLC, the company behind mykeebs." />
-	<meta property="og:title" content="Rogue Keyboards LLC" />
-	<meta property="og:description" content="The company behind mykeebs." />
-	<meta property="og:type" content="website" />
-	<meta property="og:url" content="https://roguekeyboards.com/" />
-</svelte:head>
+<PageMeta
+	title="Rogue Keyboards LLC"
+	description="Keyboard builds, switch lubing and repairs, by mail within the US, from the company behind mykeebs."
+	path="/"
+/>
 
 <header class="hero">
 	<h1>
@@ -34,6 +34,17 @@
 		give something back to the hobby we love: software, services and content we hope others find
 		useful, and maybe a little entertaining.
 	</p>
+	<p>rogue.serenity builds the keyboards. This Jahre is one of them.</p>
+	<a href={BUILDS_URL} rel="external" class="build-link">
+		<img
+			src={jahre}
+			alt="Jahre keyboard with an orange case and dark purple keycaps"
+			width="1280"
+			height="853"
+			class="build-photo"
+		/>
+		<span class="card-cta">See our builds on mykeebs <span aria-hidden="true">→</span></span>
+	</a>
 </section>
 
 <section class="section" aria-labelledby="do-title">
